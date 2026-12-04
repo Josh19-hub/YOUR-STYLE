@@ -41,6 +41,39 @@ section{padding:70px 7%}
 .category:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
 
 .catalog{background:#0d0d0d}
+
+/* BUSCADOR INTELIGENTE */
+.smart-search{position:relative;max-width:760px;margin:0 0 30px}
+.search-label{display:block;color:var(--accent);font-size:10px;font-weight:bold;letter-spacing:3px;margin-bottom:10px}
+.search-box{display:flex;align-items:center;gap:12px;background:#151515;border:1px solid #51432f;padding:0 17px;min-height:59px;transition:.25s}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #c9a46a18}
+.search-icon{color:var(--accent);font-size:22px;line-height:1}
+.search-box input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:15px;padding:17px 0}
+.search-box input::placeholder{color:#77716b}
+.clear-search{display:none;flex-shrink:0;background:transparent;border:0;color:var(--muted);font-size:23px;padding:4px 6px}
+.clear-search.visible{display:block}
+.clear-search:hover{color:var(--accent)}
+.search-hint{font-size:11px;color:#89837c;margin-top:9px}
+.search-hint strong{color:#c9a46a;font-weight:normal}
+.search-results{display:none;position:absolute;z-index:20;top:100%;left:0;right:0;margin-top:7px;background:#171717;border:1px solid #55452f;box-shadow:0 15px 35px #000b;max-height:390px;overflow-y:auto}
+.search-results.visible{display:block}
+.search-result{display:flex;align-items:center;gap:13px;padding:10px 13px;border-bottom:1px solid #303030;cursor:pointer;transition:.2s}
+.search-result:last-child{border-bottom:0}
+.search-result:hover,.search-result:focus{background:#282117;outline:0}
+.search-result img{width:58px;height:58px;object-fit:cover;background:#222;flex-shrink:0}
+.search-result-info{min-width:0;flex:1}
+.search-result-info strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-result-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.search-result-price{color:var(--accent);font-size:12px;font-weight:bold;white-space:nowrap}
+.search-no-results{padding:18px;color:var(--muted);font-size:13px}
+.search-no-results strong{display:block;color:var(--text);margin-bottom:4px}
+.search-count{display:none;color:var(--muted);font-size:12px;margin:-15px 0 20px}
+.search-count.visible{display:block}
+.search-count strong{color:var(--accent)}
+.search-shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.search-shortcuts button{background:#151515;border:1px solid #333;color:#aaa;padding:6px 11px;font-size:10px;transition:.2s}
+.search-shortcuts button:hover{border-color:var(--accent);color:var(--accent)}
+
 .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}
 .filter{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 16px;font-size:12px}
 .filter.active,.filter:hover{background:var(--accent);color:#111;border-color:var(--accent)}
@@ -52,8 +85,10 @@ section{padding:70px 7%}
 .category-intro p{max-width:680px;font-size:14px;line-height:1.8;color:var(--muted)}
 
 .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.product{background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:.25s}
+.product{background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:.25s;scroll-margin-top:25px}
 .product:hover{border-color:#786344;transform:translateY(-4px)}
+.product.highlight-product{border-color:var(--accent);box-shadow:0 0 0 2px #c9a46a35;animation:productPulse 1.4s ease}
+@keyframes productPulse{0%,100%{box-shadow:0 0 0 2px #c9a46a35}50%{box-shadow:0 0 0 5px #c9a46a15}}
 .product-gallery{display:block;background:#202020}
 .product-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#202020}
 .product-gallery img.image-error{object-fit:contain;padding:20px;opacity:.55}
@@ -65,6 +100,10 @@ section{padding:70px 7%}
 .stock{color:#b6c99c;font-size:11px;margin-bottom:14px}
 .order-button{display:block;width:100%;padding:11px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:11px;font-weight:bold;letter-spacing:1px;text-align:center}
 .order-button:hover{background:var(--accent);color:#111}
+.empty-catalog{grid-column:1/-1;padding:35px 20px;text-align:center;background:#141414;border:1px solid var(--line)}
+.empty-catalog h3{font-size:19px;margin-bottom:8px}
+.empty-catalog p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.empty-catalog button{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:9px 15px;font-size:11px}
 
 .contact{text-align:center}
 .contact p{color:var(--muted);margin:12px auto 25px;font-size:14px}
@@ -83,10 +122,12 @@ nav{justify-content:center;gap:15px}
 .product-info{padding:12px}
 .product h3{font-size:14px}
 .category-intro{padding:32px 26px}
+.search-result img{width:49px;height:49px}
 }
 @media(max-width:390px){
 .products{grid-template-columns:1fr}
 .category-intro{padding:26px 20px}
+.search-result-price{font-size:10px}
 }
 </style>
 </head>
@@ -137,6 +178,28 @@ nav{justify-content:center;gap:15px}
 <p>Productos disponibles. Consulta por WhatsApp para realizar tu pedido.</p>
 </div>
 
+<!-- BUSCADOR INTELIGENTE -->
+<div class="smart-search">
+<label class="search-label" for="catalogSearch">ENCUENTRA LO QUE BUSCAS</label>
+<div class="search-box">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="catalogSearch" type="search" placeholder="Busca Goku, Nirvana, muñecos, motos..." autocomplete="off" aria-label="Buscar productos en todo el catálogo">
+<button class="clear-search" id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button>
+</div>
+<p class="search-hint">Busca por nombre, personaje, banda, estilo o categoría. <strong>La búsqueda incluye todo el catálogo.</strong></p>
+<div class="search-shortcuts">
+<button type="button" data-search-term="figuras">FIGURAS</button>
+<button type="button" data-search-term="anime">ANIME</button>
+<button type="button" data-search-term="rock">ROCK</button>
+<button type="button" data-search-term="rap">RAP</button>
+<button type="button" data-search-term="motos">MOTOS</button>
+<button type="button" data-search-term="streetwear">STREETWEAR</button>
+</div>
+<div class="search-results" id="searchResults" role="listbox" aria-label="Resultados sugeridos"></div>
+</div>
+
+<p class="search-count" id="searchCount" aria-live="polite"></p>
+
 <div class="filters">
 <button class="filter active" data-filter="todos">TODOS</button>
 <button class="filter" data-filter="urbana">ROPA URBANA</button>
@@ -179,418 +242,312 @@ nav{justify-content:center;gap:15px}
 const products = [
 
 /* CATÁLOGO ANTERIOR */
-
 {image:"playera-west-coast-choppers-negra.jpg",category:["musica","motos"],label:"Música / Streetwear / Biker",name:"West Coast Choppers",description:"Inspiración biker y cultura custom en una pieza de carácter urbano.",price:"Q60.00"},
-
 {image:"playera-pink-floyd-the-wall-negra.jpg",category:["musica"],label:"Música",name:"Pink Floyd – The Wall",description:"Una obra emblemática del rock convertida en expresión de identidad musical.",price:"Q60.00"},
-
 {image:"playera-gorillaz-negra.jpg",category:["musica"],label:"Música",name:"Gorillaz",description:"Arte, música y personalidad alternativa en un diseño inconfundible.",price:"Q60.00"},
-
 {image:"playera-nwa-greatest-hits.jpg",category:["musica","urbana"],label:"Rap / Hip-Hop",name:"N.W.A – Greatest Hits",description:"Una referencia esencial de la historia del hip-hop.",price:"Q60.00"},
-
 {image:"playera-nwa-frente-blanco.jpg",category:["musica","urbana"],label:"Rap / Hip-Hop",name:"N.W.A – Diseño clásico",description:"Una propuesta inspirada en el legado de una banda que marcó época.",price:"Q60.00"},
-
 {image:"playera-nwa-frente-rojo.jpg",category:["musica","urbana"],label:"Rap / Hip-Hop",name:"N.W.A – Variante roja",description:"Una versión alternativa para quienes llevan el hip-hop en su identidad.",price:"Q60.00"},
-
 {image:"playera-tupac-oversize-negra.jpg",category:["musica","ropa","urbana"],label:"Rap / Hip-Hop / Oversize",name:"Tupac – Oversize Collection",description:"Cultura hip-hop y estilo urbano. Consulta los colores disponibles: negro, vino, azul, gris y blanco.",price:"Q75.00",stock:"Consulta el color disponible"},
-
 {image:"playera-tupac-oversize-colores-disponibles.jpg",category:["musica","ropa","urbana"],label:"Rap / Hip-Hop / Oversize",name:"Tupac – Colores disponibles",description:"Vista de las variantes de color de esta colección oversize.",price:"Q75.00",stock:"Confirma tu color por WhatsApp"},
-
 {image:"playera-dragon-ball-goku-neon-negra.jpg",category:["anime"],label:"Anime",name:"Dragon Ball – Goku Neón",description:"La energía de uno de los personajes más emblemáticos del anime.",price:"Q60.00"},
-
 {image:"playera-dragon-ball-goku-simbolo-negra.jpg",category:["anime"],label:"Anime",name:"Dragon Ball – Goku",description:"Diseño de Goku para quienes llevan el espíritu Saiyajin consigo.",price:"Q75.00"},
-
 {image:"playera-dragon-ball-goku-naranja-negra.jpg",category:["anime"],label:"Anime",name:"Dragon Ball – Goku Naranja",description:"Una variante inspirada en el legendario universo Dragon Ball.",price:"Precio por consultar"},
-
 {image:"playera-deadpool-roja.jpg",category:["comics"],label:"Cómics",name:"Deadpool",description:"Actitud irreverente y personalidad fuera de lo convencional.",price:"Q60.00"},
-
 {image:"playera-oh-shit-oversize-azul.jpg",category:["ropa","urbana"],label:"Ropa urbana / Oversize",name:"Oh! Sh*t – Oversize",description:"Diseño gráfico en tono azul con una estética urbana y desenfadada.",price:"Q100.00"},
-
 {image:"accesorios-calaveras-conjunto.jpg",category:["accesorios"],label:"Accesorios",name:"Conjunto de calaveras",description:"Conjunto disponible en blanco/negro y rojo/negro. También puedes consultar por pieza individual.",price:"Combo Q60.00"},
-
 {image:"accesorio-mangas-calaveras-blanco-negro.jpg",category:["accesorios"],label:"Accesorios",name:"Mangas de calaveras – Blanco/negro",description:"Un accesorio de inspiración alternativa para completar tu estilo.",price:"Q30.00"},
-
 {image:"accesorio-mangas-calaveras-rojo-negro.jpg",category:["accesorios"],label:"Accesorios",name:"Mangas de calaveras – Rojo/negro",description:"Contraste y carácter en un accesorio de estética oscura.",price:"Q30.00"},
-
 {image:"accesorio-calaveras-blanco-negro-detalle.jpg",category:["accesorios"],label:"Accesorios",name:"Accesorio de calaveras – Detalle",description:"Vista de detalle del diseño blanco y negro.",price:"Q30.00"},
-
 {image:"accesorios-motorista.jpg",category:["accesorios","motos"],label:"Accesorios / Motorista",name:"Accesorios motorista",description:"Estilo y personalidad para quienes viven sobre ruedas.",price:"Precio por consultar"},
 
 /* ACCESORIOS – BANDANAS Y MANGAS */
-
 {image:"publicidad-mangas-bandana-negroblanco.jpg",category:["accesorios","motos"],label:"Accesorios / Motorista",name:"Combo Mangas & Bandana – Negro/Blanco",description:"Un conjunto de inspiración biker que combina un par de mangas y una bandana en tonos negro y blanco. Llévate el combo completo o adquiere cada artículo por separado.",price:"Combo Q60.00 · Q30.00 cada artículo",stock:"Combo: 1 par de mangas + 1 bandana. Consulta disponibilidad."},
-
 {image:"publicidad-mangas-bandana.jpg",category:["accesorios","motos"],label:"Accesorios / Motorista",name:"Combo Mangas & Bandana",description:"Completa tu estilo con un par de mangas y una bandana en un mismo conjunto. Dos accesorios que puedes llevar juntos o adquirir individualmente.",price:"Combo Q60.00 · Q30.00 cada artículo",stock:"Combo: 1 par de mangas + 1 bandana. Consulta disponibilidad."},
-
 {image:"accesorios-motorista-KTm.jpg",category:["accesorios","motos"],label:"Accesorios / KTM",name:"KTM – Biker Collection",description:"Una propuesta para los amantes de la cultura motorista, inspirada en la identidad deportiva de KTM. Consulta por el conjunto completo o por cada artículo individual.",price:"Combo Q60.00 · Q30.00 cada artículo",stock:"Consulta disponibilidad."},
-
 {image:"combo-mangas-YAMAHA.jpg",category:["accesorios","motos"],label:"Accesorios / Yamaha",name:"Yamaha – Manga Collection",description:"Accesorios con identidad Yamaha para complementar tu estilo dentro y fuera de la carretera. Disponible en combo o por artículo individual.",price:"Combo Q60.00 · Q30.00 cada artículo",stock:"Consulta disponibilidad."},
-
 {image:"combo-mangas-Harleydavison.jpg",category:["accesorios","motos"],label:"Accesorios / Harley-Davidson",name:"Harley-Davidson – Biker Collection",description:"Espíritu biker y carácter clásico en una propuesta inspirada en Harley-Davidson. Elige el combo completo o adquiere cada artículo por separado.",price:"Combo Q60.00 · Q30.00 cada artículo",stock:"Consulta disponibilidad."},
-
 {image:"beatles.jpg",category:["musica"],label:"Música",name:"The Beatles",description:"Un clásico que trasciende generaciones y estilos.",price:"Precio por consultar"},
-
 {image:"deadpool.jpg",category:["comics"],label:"Cómics",name:"Deadpool – Diseño anterior",description:"Una versión del irreverente personaje de Marvel.",price:"Precio por consultar"},
-
 {image:"goku.jpg",category:["anime"],label:"Anime",name:"Dragon Ball – Goku clásico",description:"Uno de los grandes iconos de la historia del anime.",price:"Precio por consultar"},
-
 {image:"led-zeppelin.jpg",category:["musica"],label:"Música",name:"Led Zeppelin",description:"Rock, historia y energía en una sola identidad.",price:"Precio por consultar"},
-
 {image:"luffy.jpg",category:["anime"],label:"Anime",name:"One Piece – Luffy",description:"Libertad, aventura y sueños sin fronteras.",price:"Precio por consultar"},
-
 {image:"nirvana.jpg",category:["musica"],label:"Música",name:"Nirvana",description:"Espíritu alternativo y esencia grunge.",price:"Precio por consultar"},
-
 {image:"pink-floyd.jpg",category:["musica"],label:"Música",name:"Pink Floyd – Diseño anterior",description:"Una experiencia musical fuera de lo convencional.",price:"Precio por consultar"},
-
 {image:"spiderman.jpg",category:["comics"],label:"Cómics",name:"Spider-Man",description:"Uno de los grandes iconos del universo Marvel.",price:"Precio por consultar"},
 
 /* ROPA – NOVIEMBRE 2026 */
-
 {image:"Playera-spiderman-negra .jpg",category:["comics","ropa"],label:"Cómics / Streetwear",name:"Spider-Man – Negra",description:"Una silueta icónica de Marvel, con carácter y estilo urbano.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"playeraBatman-negra.jpg",category:["comics","ropa"],label:"Cómics / Streetwear",name:"Batman – Negra",description:"Elegancia oscura y la presencia inconfundible del Caballero de la Noche.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"playera-superman-azul.jpg",category:["comics","ropa"],label:"Cómics / Streetwear",name:"Superman – Azul",description:"Un símbolo clásico de fuerza y carácter, reinterpretado en estilo urbano.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"Playera-Freezer-negra.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Freezer – Negra",description:"Una presencia imponente del universo Dragon Ball, con esencia distintiva.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"playera-Goku-Collage-negra.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Goku – Collage Negro",description:"La energía de un personaje legendario reunida en una composición visual.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"Playera-dragónballZ_Buu.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Dragon Ball Z – Buu",description:"Una referencia inolvidable de Dragon Ball Z, para quienes aprecian su universo.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"playera-DeathNothe-negra-toquemisterioso.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Death Note – Toque Misterioso",description:"Una estética enigmática donde el misterio forma parte de la identidad.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"playera-DeathNote-negra2.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Death Note – Negra II",description:"Una expresión sobria y oscura inspirada en el universo de Death Note.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
-
 {image:"Playera-Zoro-onepeace.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Zoro – One Piece",description:"Disciplina, determinación y espíritu de aventura en una sola pieza.",price:"Q60.00",stock:"1 unidad disponible · Talla universal"},
 
 /* FIGURAS Y CUADROS COLECCIONABLES */
-
 {image:"figura-colección-vegeta-principe.jpg",category:["anime"],label:"Anime / Coleccionables",name:"Vegeta – El Príncipe Saiyajin",description:"Orgullo, disciplina y espíritu indomable. El príncipe Saiyajin representa la fuerza de quien nunca acepta estar por debajo de sus propios límites.",price:"Q195.00",stock:"Consulta disponibilidad"},
-
 {image:"Figura-Freezer.jpg",category:["anime"],label:"Anime / Coleccionables",name:"Freezer – Emperador del Universo",description:"Poder, elegancia y dominio absoluto. Una figura inspirada en uno de los antagonistas más emblemáticos de Dragon Ball.",price:"Q95.00",stock:"Consulta disponibilidad"},
-
 {image:"figura-frezeer-reconstruido.jpg",category:["anime"],label:"Anime / Coleccionables",name:"Freezer – Reconstruido",description:"La derrota no siempre significa el final. Una versión reconstruida que representa ambición, resistencia y sed de poder.",price:"Q115.00",stock:"Consulta disponibilidad"},
-
 {image:"figura-Goku-supersaiyajin4.jpg",category:["anime"],label:"Anime / Coleccionables",name:"Goku – Super Saiyajin 4",description:"Instinto, fuerza y transformación. Una de las apariencias más legendarias de Goku.",price:"Q195.00",stock:"Consulta disponibilidad"},
-
 {image:"Figura-coleccionable-marvel-spiderman.jpg",category:["comics"],label:"Marvel / Coleccionables",name:"Spider-Man – Colección Marvel",description:"Un héroe que demuestra que la verdadera grandeza nace de la responsabilidad.",price:"Q95.00",stock:"Consulta disponibilidad"},
-
 {image:"figura-spiderman.jpg",category:["comics"],label:"Marvel / Coleccionables",name:"Spider-Man – Figura Coleccionable",description:"Agilidad, valentía y personalidad inconfundible. El trepamuros de Marvel.",price:"Q95.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro-coleccionable-onepeace.jpg",category:["anime","cuadros"],label:"Anime / Arte Coleccionable",name:"One Piece – Cuadro Coleccionable",description:"Libertad, lealtad y sueños sin fronteras. Una pieza inspirada en el universo de One Piece.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadrocoleccionable-deathnote.jpg",category:["anime","cuadros"],label:"Anime / Arte Coleccionable",name:"Death Note – Cuadro Coleccionable",description:"Misterio, inteligencia y una estética que desafía lo convencional.",price:"Q60.00",stock:"Consulta disponibilidad"},
 
 /* ROPA URBANA */
-
 {image:"playera-pantera rosa-negra.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Pantera Rosa – Black Edition",description:"Actitud urbana y personalidad sin filtros. La icónica Pantera Rosa se transforma en una pieza de estilo alternativo sobre fondo negro.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-panterarosa-celeste.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Pantera Rosa – Blue Edition",description:"Una combinación que destaca. Pantera Rosa en una versión celeste con toda la esencia del streetwear contemporáneo.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-panterarosa-verde.jpg",category:["ropa","urbana"],label:"Streetwear / Algodón",name:"Pantera Rosa – Green Edition",description:"Algodón 100%, comodidad y actitud urbana. Una versión en verde que rompe con lo convencional.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-oversize-corridos_negra.jpg",category:["musica","ropa","urbana"],label:"Música / Streetwear",name:"Corridos – Black Pearl",description:"Estética oscura con detalles perlados. Una pieza oversize inspirada en la identidad y el estilo de la cultura de los corridos.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-believe-david-frontal.jpg",category:["ropa","urbana"],label:"Arte / Streetwear",name:"David – Believe Edition",description:"El arte clásico se encuentra con la moda urbana. La escultura de David protagoniza un diseño de inspiración artística.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-david-parte-dorsa.jpg",category:["ropa","urbana"],label:"Arte / Streetwear",name:"David – Believe Edition · Back",description:"Vista posterior de un diseño que fusiona arte renacentista y estética contemporánea.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-mancuernas-colorcrema.jpg",category:["ropa","urbana"],label:"Fitness / Streetwear",name:"Strength – Cream Edition",description:"La fuerza también es una forma de expresión. Diseño de mancuernas en tono crema.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-mancuernas-colorcrema3.jpg",category:["ropa","urbana"],label:"Fitness / Streetwear",name:"Strength – Cream Edition · Back",description:"Vista posterior del diseño Strength. Una propuesta que combina cultura fitness y personalidad oversize.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-oversize-smilleshine2.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Smile & Shine – Black Edition",description:"Una sonrisa, una actitud y un estilo propio. Diseño gráfico sobre negro para quienes prefieren destacar sin seguir las reglas.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"playera-smileshine-negra.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Smile & Shine – Black Edition · Back",description:"Vista posterior de Smile & Shine. Una composición urbana que completa una propuesta llena de carácter.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"sudadero-onepeace.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"One Piece – Fusion Edition",description:"El espíritu de aventura de One Piece cobra vida en una fusión de negro, rojo y beige.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"sudadero-Goku-blanco.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Dragon Ball Super – Goku Blue",description:"El poder Saiyajin llevado al streetwear. Goku Blue protagoniza una composición estilo historieta.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
-
 {image:"sudadero-broly-negro.jpg",category:["anime","ropa"],label:"Anime / Streetwear",name:"Broly – Legendary Saiyan",description:"Poder desatado y presencia imponente. Broly protagoniza esta fusión de tonos negros y verdes.",price:"Precio por consultar",stock:"Consulta disponibilidad · Talla universal"},
 
 /* RAP, HIP-HOP Y ROPA URBANA */
-
 {image:"playera-EAZY-E.jpg",category:["musica","ropa","urbana"],label:"Rap / Hip-Hop",name:"EAZY-E – Rap Edition",description:"Una figura esencial del rap de la Costa Oeste. Una pieza que conecta con la historia, la actitud y la identidad del hip-hop.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-bugs-bunny-negra.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Style",name:"Bugs Bunny – Black Edition",description:"El icónico conejo en una interpretación de estilo urbano. Una combinación de cultura pop, personalidad y actitud streetwear.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-oversize-Is-money-partedelantera.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"IS MONEY – Front Edition",description:"Una propuesta oversize de estética urbana, con un diseño que expresa personalidad y carácter.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-oversize-negra-is-money-parteposterior.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"IS MONEY – George Washington Back",description:"Diseño posterior inspirado en George Washington. Una composición que une referencias monetarias y estética streetwear.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-oversize-money-talks-1.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Money Talks – Edition I",description:"Una declaración de estilo urbano en formato oversize. Diseño con personalidad para quienes prefieren expresarse a través de su imagen.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-oversize-money-talks-2.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Money Talks – Edition II",description:"Signos de dólar y cadenas en la parte posterior. Una composición de inspiración urbana con una presencia visual marcada.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"money-talks-corinto.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Money Talks – Corinto Edition",description:"Una versión en color corinto que combina estética urbana y diseño oversize.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"over-size-positive-negra-1.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Positive – Black Edition",description:"Una propuesta oversize de inspiración urbana que transmite una actitud positiva y una identidad propia.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"over-size-positive-2.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Positive – Angel Back",description:"Diseño posterior con ángel, alas y palomas. Una composición sutil que aporta un toque artístico y simbólico a la estética urbana.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"over-size-tupac-thug-corinta.jpg",category:["musica","ropa","urbana"],label:"Rap / Hip-Hop / Oversize",name:"Tupac Thug – Corinto Edition",description:"La esencia del hip-hop representada por Tupac en una pieza oversize color corinto. Cultura musical y actitud urbana.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"over-size-ganster-negro-1.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Gangster – Black Edition",description:"Diseño negro oversize con identidad urbana y una estética de carácter fuerte.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"over-size-ganster-negra-2.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Gangster – Back Edition",description:"Diseño posterior con figura de gorro y cadenas. Una composición de inspiración urbana con una estética marcada.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"colección-ganster-over-size.jpg",category:["ropa","urbana"],label:"Streetwear / Colección Oversize",name:"Gangster – Color Collection",description:"Colección de playeras oversize Gangster en variedad de colores. Consulta las opciones disponibles.",price:"Q75.00",stock:"Consulta disponibilidad de colores"},
-
 {image:"colección-ganstar-2.jpg",category:["ropa","urbana"],label:"Streetwear / Colección Oversize",name:"Gangster – Collection II",description:"Una segunda selección de diseños Gangster en distintos colores. Elige la variante que mejor represente tu estilo.",price:"Q75.00",stock:"Consulta disponibilidad de colores"},
-
 {image:"colección-over-size-Lamoney.jpg",category:["ropa","urbana"],label:"Streetwear / LA Collection",name:"LA Money – Color Collection",description:"Colección de playeras oversize LA en distintos colores. Una propuesta urbana con identidad propia.",price:"Q75.00",stock:"Consulta disponibilidad de colores"},
-
 {image:"Over-size-La-1.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"LA – Black Edition",description:"Diseño LA en color negro y corte oversize. Una propuesta sobria de inspiración streetwear.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
 {image:"Over-size-La-2.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"LA – Angel Wings Back",description:"Diseño posterior con alas de ángel. Una combinación de simbolismo y estética urbana en formato oversize.",price:"Q75.00",stock:"Consulta disponibilidad"},
 
-/* COLECCIÓN MUSICAL – CADA VISTA EN SU PROPIA TARJETA */
-
+/* COLECCIÓN MUSICAL */
 {image:"playera-slipknot-negra.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Slipknot – Heavy Edition",description:"Una estética intensa, oscura y desafiante. Una propuesta para quienes encuentran en el heavy metal una expresión auténtica de identidad y carácter.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-slipknot-parte-dorsal.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Slipknot – Vista posterior",description:"Vista posterior de la colección Slipknot. Una composición de estética intensa para quienes llevan el metal como parte de su identidad.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-iron-maiden-negra-momia.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Iron Maiden – Mummy Edition",description:"Una atmósfera oscura y sobrenatural protagonizada por una figura momificada. La esencia visual del heavy metal clásico en una pieza de carácter.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-iron-maiden-enterrador.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Iron Maiden – The Grave Digger",description:"Una escena sombría en la que el enterrador y la tumba evocan el imaginario oscuro del metal. Una pieza para quienes llevan el rock más allá de lo convencional.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-iron-maiden-the-beast.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Iron Maiden – The Number of the Beast",description:"El icónico 666 y la estética inconfundible de Iron Maiden. Una referencia al lado más intenso y legendario del heavy metal.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-gunsandrosses-logoclasico.jpg",category:["musica","ropa"],label:"Música / Rock",name:"Guns N' Roses – Classic Logo",description:"El emblema de una de las bandas más representativas del hard rock. Un diseño clásico para quienes llevan el rock en su identidad.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-guns-and-rosses-diseño-alterno.jpg",category:["musica","ropa"],label:"Música / Rock",name:"Guns N' Roses – Skull Edition",description:"Calavera con sombrero y armas en una composición de espíritu rebelde. Una interpretación visual intensa de la cultura rock.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-AC-DC-campana.jpg",category:["musica","ropa"],label:"Música / Hard Rock",name:"AC/DC – Hell's Bell",description:"Una campana rodeada de figuras demoníacas que transmite toda la fuerza escénica y la energía del hard rock.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-AC-DC-clasica-negra.jpg",category:["musica","ropa"],label:"Música / Hard Rock",name:"AC/DC – Classic Black",description:"El diseño clásico de AC/DC sobre fondo negro. Una declaración de identidad para los amantes del rock sin concesiones.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-AC-DC-calaveras-frontal.jpg",category:["musica","ropa"],label:"Música / Hard Rock",name:"AC/DC – Skull & Chains · Frontal",description:"Calaveras y cadenas en una composición de estética rebelde. Una pieza con la fuerza visual característica del hard rock.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-AC-DC-calaveras.jpg",category:["musica","ropa"],label:"Música / Hard Rock",name:"AC/DC – Skull & Chains · Posterior",description:"Vista posterior del diseño AC/DC Skull & Chains. Una composición que mantiene la estética intensa y rebelde del rock.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-AC-DC-banda.jpg",category:["musica","ropa"],label:"Música / Hard Rock",name:"AC/DC – Band Edition",description:"Los integrantes de AC/DC protagonizan este diseño dedicado a una banda que convirtió la energía del rock en una leyenda.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"Playera-Simpson-beatles.jpg",category:["musica","ropa"],label:"Música / Cultura Pop",name:"The Simpsons – Beatles Crossing",description:"Dos universos culturales se encuentran en una escena inolvidable: los icónicos personajes de Los Simpson recreando la histórica portada de Abbey Road. Humor, música y nostalgia en una sola pieza.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-negra-beatles.jpg",category:["musica","ropa"],label:"Música / Rock Clásico",name:"The Beatles – Band Edition",description:"El nombre de una banda que transformó la historia de la música. Un diseño sobrio para quienes reconocen el valor de los grandes clásicos.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-chillipeppers.jpg",category:["musica","ropa"],label:"Música / Alternative Rock",name:"Red Hot Chili Peppers – Classic",description:"Una referencia al sonido y la identidad de una de las bandas más influyentes del rock alternativo. Para quienes llevan la música más allá de los auriculares.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-negra-gorillaz-diseño-alternativo.jpg",category:["musica","ropa"],label:"Música / Alternative",name:"Gorillaz – Skull Smile",description:"Una calavera sonriente aporta un giro enigmático a la estética ilustrada de Gorillaz. Arte, irreverencia y cultura alternativa en una sola pieza.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-negra-metálica-ataud.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Metallica – Coffin Edition · Frontal",description:"Una composición oscura con diseño de ataúd. Una pieza inspirada en la intensidad, el simbolismo y la fuerza visual del heavy metal.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-negra-metálica-ataud-parte-dorsal.jpg",category:["musica","ropa"],label:"Música / Heavy Metal",name:"Metallica – Coffin Edition · Posterior",description:"Vista posterior de la propuesta Metallica Coffin Edition. Una composición de estética oscura y carácter alternativo.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-Led-zeppelin-diseño-alternativo.jpg",category:["musica","ropa"],label:"Música / Classic Rock",name:"Led Zeppelin – Stairway to Heaven",description:"Una figura de inspiración mística con una candela encendida evoca el universo simbólico de Stairway to Heaven. Una pieza para quienes encuentran en el rock una experiencia que trasciende generaciones.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-Led-zeppelin-diseño-ángel.jpg",category:["musica","ropa"],label:"Música / Classic Rock",name:"Led Zeppelin – Fallen Angel",description:"Un ángel de alas extendidas sobre el mar crea una escena de fuerza y contemplación. Una propuesta visual inspirada en la dimensión artística y espiritual del rock clásico.",price:"Q60.00",stock:"Consulta disponibilidad"},
 
 /* CUADROS DECORATIVOS */
-
 {image:"cuadro batman.jpg",category:["cuadros","comics"],label:"Cuadros / Cómics",name:"Batman – Dark Edition",description:"Una presencia icónica que aporta carácter y misterio a cualquier espacio.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro spiderman noche .jpg",category:["cuadros","comics"],label:"Cuadros / Cómics",name:"Spider-Man – Night Edition",description:"Una composición nocturna para darle personalidad y estilo a tus paredes.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro Naruto.jpg",category:["cuadros","anime"],label:"Cuadros / Anime",name:"Naruto – Anime Art",description:"Energía, determinación y esencia anime en una pieza decorativa.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro vegeta .jpg",category:["cuadros","anime"],label:"Cuadros / Anime",name:"Vegeta – Saiyan Pride",description:"Orgullo, fuerza y carácter para darle personalidad a tu espacio.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro beatles.jpg",category:["cuadros","musica"],label:"Cuadros / Música",name:"The Beatles – Classic Art",description:"Un clásico musical que aporta historia y personalidad a cualquier rincón.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro Gorillaz tunel.jpg",category:["cuadros","musica"],label:"Cuadros / Música Alternativa",name:"Gorillaz – Tunnel Edition",description:"Una propuesta visual alternativa con identidad propia y un toque artístico.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro-Gorillaz-fondo-rojo.jpg",category:["cuadros","musica"],label:"Cuadros / Música Alternativa",name:"Gorillaz – Red Edition",description:"Una propuesta de arte alternativo inspirada en el universo visual de Gorillaz. Color, música y personalidad para darle identidad a tu espacio.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro-nirvana-nevermind.jpg",category:["cuadros","musica"],label:"Cuadros / Grunge",name:"Nirvana – Nevermind",description:"Una portada que marcó generaciones y se convirtió en símbolo de la cultura grunge. Historia musical y espíritu alternativo para tus paredes.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"iron-maiden-cuadro.jpg",category:["cuadros","musica"],label:"Cuadros / Heavy Metal",name:"Iron Maiden – Heavy Metal Edition",description:"La fuerza visual de una de las bandas más legendarias del heavy metal. Una pieza para quienes encuentran en el rock parte de su identidad.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"cuadro-Goku-blue.jpg",category:["cuadros","anime"],label:"Cuadros / Anime",name:"Dragon Ball – Goku Blue",description:"Poder, transformación y determinación. Goku Blue protagoniza una pieza decorativa inspirada en uno de los universos más emblemáticos del anime.",price:"Q60.00",stock:"Consulta disponibilidad"},
 
-/* NUEVA COLECCIÓN – MARILYN MONROE, GRUNGE, ROCK Y MOTOS */
-
+/* MARILYN MONROE, GRUNGE, ROCK Y MOTOS */
 {image:"playera-oversize-buggs-urbano.jpg",category:["ropa","urbana"],label:"Streetwear / Oversize",name:"Bugs Bunny – Rebel Edition",description:"El lado irreverente de un personaje legendario. Estética militar, actitud rebelde y una composición urbana que rompe con lo convencional.",price:"Q80.00",stock:"Consulta disponibilidad"},
-
 {image:"marilyn-monroe-presentacion-muerte.jpg",category:["musica","ropa"],label:"Iconos / Alternative Style",name:"Marilyn Monroe – The Last Ride",description:"Una figura inmortal reinterpretada entre calaveras, motocicletas y glamour de Hollywood. Una composición donde la elegancia clásica encuentra su lado más rebelde.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"marilyn-monroe-pistolayrosas.jpg",category:["musica","ropa"],label:"Iconos / Alternative Style",name:"Marilyn Monroe – Roses & Rebellion",description:"Belleza, misterio y rebeldía en una misma composición. Una interpretación alternativa de Marilyn Monroe rodeada de rosas, con una estética intensa y provocadora.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-negra-marilynmonroe-catrina.jpg",category:["musica","ropa"],label:"Iconos / Alternative Style",name:"Marilyn Monroe – Catrina Edition",description:"El glamour de una leyenda se encuentra con el simbolismo de la Catrina. Telarañas y estética oscura en una composición de personalidad inconfundible.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-bohemiasuburbana.jpg",category:["musica","ropa","urbana"],label:"Música / Cultura Alternativa",name:"Bohemia Suburbana – Mil Palabras",description:"Una expresión de la identidad musical alternativa. Inspirada en el universo de Mil Palabras con sus Dientes, para quienes encuentran en la música una forma de reconocerse.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-Nirvana-arcoiris.jpg",category:["musica","ropa"],label:"Música / Grunge",name:"Nirvana – Rainbow Smile",description:"El espíritu grunge adquiere una nueva expresión. El emblemático rostro de Nirvana en una combinación de colores que contrasta con la esencia oscura del diseño.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-Nirvana-Logo2.jpg",category:["musica","ropa"],label:"Música / Grunge",name:"Nirvana – Classic Smile",description:"Una referencia inconfundible de la cultura alternativa. El icónico rostro sonriente en tonos amarillo y negro, para quienes llevan el grunge como parte de su identidad.",price:"Q60.00",stock:"Consulta disponibilidad"},
-
 {image:"Playera-Hendrix-purple-haze.jpg",category:["musica","ropa"],label:"Música / Psychedelic Rock",name:"Jimi Hendrix – Purple Haze",description:"Psicodelia, libertad y expresión musical. La figura de Jimi Hendrix con su guitarra se fusiona con una atmósfera de colores distorsionados, evocando la esencia experimental del rock.",price:"Q100.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-biker-KTM-frontal.jpg",category:["motos"],label:"Motos / Motorsport / KTM",name:"KTM – Racing Edition",description:"Adrenalina y espíritu competitivo en una composición inspirada en el motociclismo. Una combinación de negro y naranja con identidad racing y referencias a grandes nombres del mundo motor.",price:"Q125.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-biker-KTM-blanca-azul.jpg",category:["motos"],label:"Motos / Motorsport / KTM",name:"KTM – Blue Racing Edition",description:"Una propuesta de inspiración deportiva que combina blanco, azul y naranja. Identidad motocross y cultura racing en una composición llena de movimiento y personalidad.",price:"Q125.00",stock:"Consulta disponibilidad"},
-
 {image:"playera-fox-racing.jpg",category:["motos"],label:"Motos / Motorsport / Fox Racing",name:"Fox Racing – Black & Red",description:"Carácter, velocidad y espíritu deportivo. Una fusión de negro, rojo y blanco inspirada en la cultura Fox Racing, para quienes encuentran su identidad sobre ruedas.",price:"Q125.00",stock:"Consulta disponibilidad"},
 
 /* NUEVA COLECCIÓN – ROPA URBANA Y CULTURA MUSICAL */
-
-/* 1 */
 {image:"Money-Mood-Black-Edition.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Collection",name:"Money Mood – Black Edition",description:"Una expresión de actitud, ambición y personalidad. Una composición monocromática que fusiona estética urbana, cultura del dinero y un estilo provocador. Para quienes prefieren vestir con carácter y dejar que los detalles hablen por sí solos.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 2 */
 {image:"Game_Over–Reaper-Edition.jpg",category:["ropa","urbana"],label:"Streetwear / Dark Collection",name:"Game Over – Reaper Edition",description:"Una composición de estética oscura donde la Parca representa el misterio, la fugacidad del tiempo y el inevitable final de cada partida. Un diseño de fuerte presencia visual, para quienes encuentran en lo alternativo una forma de expresión.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 3 */
 {image:"Santa_Muerte–Dark_Edition.jpg",category:["ropa","urbana"],label:"Streetwear / Dark Collection",name:"Santa Muerte – Dark Edition",description:"Una representación de misterio y simbolismo que evoca la dualidad entre la vida y la muerte. La figura de la Santa Muerte, acompañada de una estética sombría y detalles de inspiración gótica, convierte esta pieza en una expresión visual de carácter, misticismo y personalidad.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 4 */
 {image:"Dark_Embrace–Eternal_Edition.jpg",category:["ropa","urbana"],label:"Streetwear / Dark Collection",name:"Dark Embrace – Eternal Edition",description:"Una composición donde el misterio y la belleza convergen en una misma imagen. La figura de la Parca y el abrazo que protagoniza el diseño evocan la dualidad entre lo efímero y lo eterno. Una pieza de estética oscura, artística y profundamente simbólica, para quienes encuentran belleza en lo inusual.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 5 */
 {image:"West_Coast_Legacy–Hip-Hop.jpg",category:["musica","ropa","urbana"],label:"Música / Hip-Hop / Streetwear",name:"West Coast Legacy – Hip-Hop",description:"Una pieza que evoca la esencia de la cultura hip-hop de la Costa Oeste. Su composición combina actitud, identidad callejera y una estética que marcó generaciones. Un diseño con carácter propio, inspirado en una época donde la música se convirtió en una forma de expresión y pertenencia.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 6 */
 {image:"Snoop_Dogg-Tupac–Cultura_hip-hop.jpg",category:["musica","ropa","urbana"],label:"Música / Hip-Hop",name:"Snoop Dogg & Tupac – Cultura Hip-Hop",description:"Una pieza de inspiración musical que celebra la identidad del rap, su legado cultural y una actitud que trasciende generaciones.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 7 */
 {image:"Cartel_de_Santa-identidad-urbana.jpg",category:["musica","ropa","urbana"],label:"Playera negra · Cultura hip-hop mexicana",name:"Cartel de Santa – Identidad Urbana",description:"Una representación de la esencia de Cartel de Santa: irreverencia, actitud y una identidad musical que rompió esquemas. Para quienes llevan el hip-hop más allá de los audífonos y lo convierten en parte de su estilo.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 8 */
 {image:"Cartel_de_Santa–Actitud-sin-censura.jpg",category:["musica","ropa","urbana"],label:"Playera negra · Cultura hip-hop",name:"Cartel de Santa – Actitud sin Censura",description:"Una expresión de irreverencia y personalidad inspirada en el universo de Cartel de Santa. Una mezcla de actitud urbana, estética alternativa y provocación visual para quienes hacen de la música parte de su identidad.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 9 */
 {image:"Cartel_de_Santa_Dogs.jpg",category:["musica","ropa","urbana"],label:"Música / Hip-Hop / Streetwear",name:"Cartel de Santa – Dogs Edition",description:"Una playera negra con el sello de Cartel de Santa y un diseño frontal protagonizado por perros pitbull. Una propuesta de estética ruda y callejera, con la actitud característica de la cultura hip-hop.",price:"Q75.00",stock:"Consulta disponibilidad"},
-
-/* 10 */
 {image:"Bob_Marley–The_King_of_Reggae.jpg",category:["musica","ropa"],label:"Playera negra · Cultura reggae",name:"Bob Marley – The King of Reggae",description:"Un homenaje a una figura que convirtió la música en un mensaje de libertad, conciencia y resistencia. Su legado trasciende generaciones, llevando consigo una filosofía donde la paz, la identidad y la unión tienen su propia voz. Una prenda para quienes encuentran en la música mucho más que un ritmo: una forma de sentir y entender la vida.",price:"Q75.00",stock:"Consulta disponibilidad"},
 
-/* ROYALITY – CADA COLOR Y DISEÑO POR SEPARADO */
-
-/* 11 */
+/* ROYALITY */
 {image:"ROYALITY–La esencia_de_la_corona-frente.jpg",category:["ropa","urbana"],label:"Streetwear / Royalty Collection",name:"ROYALITY – La Esencia de la Corona",description:"Una corona que representa seguridad, carácter y autenticidad. El contraste entre negro y dorado aporta distinción, mientras su estética dripping añade una expresión urbana y contemporánea. Porque el verdadero estilo no necesita imponerse: se reconoce por sí mismo.",price:"Q85.00",stock:"Consulta disponibilidad"},
-
-/* 12 */
 {image:"ROYALITY–La esencia_de_la_corona-blanco.jpg.jpg",category:["ropa","urbana"],label:"Streetwear / Royalty Collection",name:"ROYALITY – White Edition",description:"Una corona que representa seguridad, carácter y autenticidad. El contraste entre negro y dorado aporta distinción, mientras su estética dripping añade una expresión urbana y contemporánea. Una versión blanca para quienes reconocen el valor de los detalles.",price:"Q85.00",stock:"Color blanco · Consulta disponibilidad"},
-
-/* 13 */
 {image:"ROYALITY–La esencia_de_la_corona-corinto.jpg",category:["ropa","urbana"],label:"Streetwear / Royalty Collection",name:"ROYALITY – Corinto Edition",description:"Una corona que representa seguridad, carácter y autenticidad. El contraste entre negro y dorado aporta distinción, mientras su estética dripping añade una expresión urbana y contemporánea. Una versión corinto con personalidad propia.",price:"Q85.00",stock:"Color corinto · Consulta disponibilidad"},
-
-/* 14 */
 {image:"ROYALITY–La esencia_de_la_corona-negro.jpg",category:["ropa","urbana"],label:"Streetwear / Royalty Collection",name:"ROYALITY – Black Edition",description:"Una corona que representa seguridad, carácter y autenticidad. El contraste entre negro y dorado aporta distinción, mientras su estética dripping añade una expresión urbana y contemporánea. El negro aporta una presencia sobria y definida.",price:"Q85.00",stock:"Color negro · Consulta disponibilidad"},
 
-/* ANGEL COMES – CADA FOTOGRAFÍA INDIVIDUAL */
-
-/* 15 */
+/* ANGEL COMES */
 {image:"Angel-Comes–Fe_y_esperanza.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Fe y Esperanza",description:"Entre sombras y plegarias, una imagen que evoca protección, esperanza y la búsqueda de algo superior. Una expresión visual de fe con carácter alternativo.",price:"Q85.00",stock:"Diseño frontal · Consulta disponibilidad"},
-
-/* 16 */
 {image:"Angel-Comes–Fe_y_esperanza-posterior.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – White Back Edition",description:"Vista posterior de Angel Comes. Una composición que evoca protección, esperanza y la búsqueda de algo superior, con una estética alternativa y simbólica.",price:"Q85.00",stock:"Diseño posterior blanco · Consulta disponibilidad"},
-
-/* 17 */
 {image:"Angel-Comes–Fe_y_esperanza-naranja.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Orange Edition",description:"Entre sombras y plegarias, una imagen que evoca protección, esperanza y la búsqueda de algo superior. Una expresión visual de fe con carácter alternativo.",price:"Q85.00",stock:"Diseño frontal naranja · Consulta disponibilidad"},
-
-/* 18 */
 {image:"Angel-Comes–Fe_y_esperanza-naranja-posterior.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Orange Back Edition",description:"Vista posterior de Angel Comes en color anaranjado. Una composición que conserva el simbolismo de protección y esperanza con una estética alternativa.",price:"Q85.00",stock:"Diseño posterior naranja · Consulta disponibilidad"},
-
-/* 19 */
 {image:"Angel-Comes–Fe_y_esperanza-negro.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Black Edition",description:"Entre sombras y plegarias, una imagen que evoca protección, esperanza y la búsqueda de algo superior. Una expresión visual de fe con carácter alternativo.",price:"Q85.00",stock:"Diseño frontal negro · Consulta disponibilidad"},
-
-/* 20 */
 {image:"Angel-Comes–Fe_y_esperanza-negro-posterior.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Black Back Edition",description:"Vista posterior de Angel Comes en color negro. Una composición que evoca protección, esperanza y una expresión de fe con carácter alternativo.",price:"Q85.00",stock:"Diseño posterior negro · Consulta disponibilidad"},
-
-/* 21 */
 {image:"Angel-Comes–Fe_y_esperanza-gris.jpg",category:["ropa","urbana"],label:"Streetwear / Fe y simbolismo",name:"Angel Comes – Grey Edition",description:"Una interpretación de Angel Comes en tono gris. Una imagen que evoca protección, esperanza y la búsqueda de algo superior, con una estética alternativa.",price:"Q85.00",stock:"Diseño gris · Consulta disponibilidad"},
 
-/* ANTI SOCIAL SOCIAL CLUB – VISTAS INDIVIDUALES */
-
-/* 22 */
+/* ANTI SOCIAL SOCIAL CLUB */
 {image:"Anti_Social-Social_Club–Pink_Bunny.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Collection",name:"Anti Social Social Club – Pink Bunny",description:"Una declaración de individualidad con esencia urbana. Su contraste de colores y estética desenfadada proyectan una personalidad que no necesita seguir las reglas para destacar. Color mostaza, logotipo Anti Social Social Club y emblemático conejo rosa.",price:"Q155.00",stock:"Consulta disponibilidad"},
-
-/* 23 */
 {image:"Anti_Social-Social_Club–Pink_Bunny-posterior.jpg.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Collection",name:"Anti Social Social Club – Pink Bunny · Back",description:"Vista posterior de la propuesta Pink Bunny. Una composición streetwear que conserva el contraste de colores y la personalidad urbana de esta edición.",price:"Q155.00",stock:"Vista posterior · Consulta disponibilidad"},
 
 /* ANIME */
-
-/* 24 */
 {image:"Goku-Símbolo_Kame.jpg",category:["anime","ropa"],label:"Anime / Dragon Ball",name:"Goku – Símbolo Kame",description:"Un símbolo que representa disciplina, aprendizaje y evolución. Inspirada en el camino de las artes marciales, esta pieza combina la energía de Dragon Ball con un diseño limpio y reconocible en color naranja intenso, con kanji Kame en negro y blanco.",price:"Q75.00",stock:"Consulta disponibilidad"},
 
 /* ROPA URBANA */
-
-/* 25 */
 {image:"Enjoy-the-Madness–Bear.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Collection",name:"Enjoy the Madness – Bear",description:"Entre la locura y la autenticidad existe un estilo propio. Una pieza de inspiración urbana que combina ilustración, actitud y un mensaje sencillo: disfruta tu esencia, sin dejar de ser tú. Diseño blanco con oso encapuchado y detalles amarillos.",price:"Q85.00",stock:"Consulta disponibilidad"},
-
-/* 26 */
 {image:"Smile-Bear.jpg",category:["ropa","urbana"],label:"Streetwear / Urban Collection",name:"Smile Bear – Black Edition",description:"Una sonrisa no siempre cuenta toda la historia. Una ilustración de espíritu urbano que juega con los contrastes entre ternura, irreverencia y personalidad. Sencilla en sus colores, pero difícil de pasar desapercibida. Diseño negro con oso ilustrado en blanco y negro.",price:"Q85.00",stock:"Consulta disponibilidad"}
 
 ];
 
 /* CONFIGURACIÓN */
-
 const whatsappNumber="50234899987";
 const productsContainer=document.getElementById("products");
 const categoryIntro=document.getElementById("categoryIntro");
 const categoryEyebrow=document.getElementById("categoryEyebrow");
 const categoryTitle=document.getElementById("categoryTitle");
 const categoryDescription=document.getElementById("categoryDescription");
+const searchInput=document.getElementById("catalogSearch");
+const searchResults=document.getElementById("searchResults");
+const clearSearchButton=document.getElementById("clearSearch");
+const searchCount=document.getElementById("searchCount");
+
+let activeCategory="todos";
+let activeSearch="";
 
 /* PRESENTACIONES DE CADA CATEGORÍA */
-
 const categoryPresentations={
-
 urbana:{
 eyebrow:"YOUR STYLE · STREETWEAR COLLECTION",
 title:"ROPA URBANA",
 description:"Rap, Hip-Hop, Oversize y Streetwear. Diseños con personalidad, actitud y una identidad propia. Explora nuestra colección urbana."
 },
-
 ropa:{
 eyebrow:"YOUR STYLE · FASHION COLLECTION",
 title:"ROPA & STREETWEAR",
 description:"Prendas que expresan personalidad, carácter y autenticidad. Encuentra diseños que reflejan tu manera de vestir y tu propia identidad."
 },
-
 motos:{
 eyebrow:"YOUR STYLE · MOTORSPORT COLLECTION",
 title:"MOTOS & MOTORSPORT",
 description:"Velocidad, adrenalina y cultura biker. Una colección dedicada al motocross, racing y estilo motorista. Diseños inspirados en KTM, Fox Racing y el universo de las dos ruedas. Una categoría que seguirá creciendo con nuevas incorporaciones."
 },
-
 anime:{
 eyebrow:"YOUR STYLE · ANIME & MANGA COLLECTION",
 title:"ANIME & MANGA",
 description:"Universos extraordinarios, personajes inolvidables y grandes historias. Una colección para quienes encuentran inspiración en el mundo del anime y manga."
 },
-
 comics:{
 eyebrow:"YOUR STYLE · COMICS COLLECTION",
 title:"CÓMICS",
 description:"Héroes, personajes legendarios y universos que trascienden generaciones. Descubre diseños inspirados en la cultura gráfica y el mundo de los cómics."
 },
-
 musica:{
 eyebrow:"YOUR STYLE · MUSIC COLLECTION",
 title:"MÚSICA",
 description:"Rock, metal, grunge, rap y cultura musical. Bandas, sonidos y movimientos que marcaron generaciones. Lleva contigo aquello que forma parte de tu identidad."
 },
-
 accesorios:{
 eyebrow:"YOUR STYLE · ACCESSORIES COLLECTION",
 title:"ACCESORIOS",
 description:"Los detalles también hablan de quién eres. Complementos de inspiración alternativa, biker y urbana para expresar tu personalidad."
 },
-
 cuadros:{
 eyebrow:"YOUR STYLE · ART COLLECTION",
 title:"CUADROS & ARTE",
 description:"El arte transforma los espacios y transmite emociones. Descubre piezas inspiradas en la música, el anime, los cómics y la cultura visual."
 }
+};
 
+/* SINÓNIMOS Y RELACIONES DE BÚSQUEDA */
+const searchSynonyms={
+"munecos":["figuras","coleccionables","anime","dragon ball","goku","vegeta","freezer","spider man","spiderman","deadpool","batman","superman","naruto","one piece","luffy","broly"],
+"muneco":["figuras","coleccionables","anime","dragon ball","goku","vegeta","freezer","spiderman"],
+"figura":["figuras","muñecos","coleccionables","anime","comics","marvel","dragon ball"],
+"figuras":["muñecos","coleccionables","anime","comics","marvel","dragon ball","goku","vegeta","freezer","spiderman"],
+"coleccionables":["figuras","muñecos","anime","comics","marvel","dragon ball"],
+"juguetes":["figuras","muñecos","coleccionables"],
+"anime":["manga","dragon ball","goku","vegeta","freezer","broly","naruto","one piece","luffy","zoro","death note"],
+"manga":["anime","dragon ball","goku","naruto","one piece","death note"],
+"dragon ball":["goku","vegeta","freezer","broly","saiyajin","buu","kame"],
+"goku":["dragon ball","saiyajin","anime","figuras","cuadros"],
+"vegeta":["dragon ball","saiyajin","anime","figuras","cuadros"],
+"freezer":["dragon ball","anime","figuras"],
+"spiderman":["spider man","marvel","comics","superheroes","figuras"],
+"spider man":["spiderman","marvel","comics","superheroes","figuras"],
+"superheroes":["comics","marvel","dc","batman","superman","spiderman","deadpool"],
+"superheroe":["comics","marvel","dc","batman","superman","spiderman"],
+"comic":["comics","marvel","dc","superheroes","spiderman","batman","superman"],
+"comics":["comic","marvel","dc","superheroes","spiderman","batman","superman","deadpool"],
+"rock":["musica","metal","grunge","classic rock","hard rock","pink floyd","nirvana","led zeppelin","ac dc","guns n roses","metallica","iron maiden"],
+"metal":["heavy metal","musica","rock","slipknot","metallica","iron maiden","ac dc"],
+"heavy metal":["metal","rock","slipknot","metallica","iron maiden","ac dc"],
+"grunge":["nirvana","rock","musica","alternative rock"],
+"nirvana":["grunge","rock","musica","cuadros"],
+"rap":["hip hop","hip-hop","musica","urbana","tupac","nwa","eazy e","snoop dogg","cartel de santa"],
+"hip hop":["rap","hip-hop","musica","urbana","tupac","nwa","eazy e","snoop dogg","cartel de santa"],
+"hip-hop":["rap","hip hop","musica","urbana","tupac","nwa","eazy e","snoop dogg","cartel de santa"],
+"musica":["rock","metal","rap","hip hop","grunge","reggae","bandas","cantantes"],
+"motos":["motorista","biker","motocross","motorsport","racing","ktm","yamaha","harley","fox racing","accesorios"],
+"moto":["motorista","biker","motocross","motorsport","racing","ktm","yamaha","harley"],
+"motorista":["motos","biker","motocross","motorsport","accesorios"],
+"biker":["motos","motorista","motocross","motorsport","harley","ktm"],
+"motocross":["motos","motorista","biker","racing","ktm","fox racing"],
+"racing":["motos","motocross","motorsport","ktm","fox racing"],
+"accesorio":["accesorios","motorista","motos","bandana","mangas","calaveras"],
+"accesorios":["accesorio","motorista","motos","bandana","mangas","calaveras"],
+"ropa":["playeras","camisetas","streetwear","urbana","oversize"],
+"playera":["ropa","camisetas","streetwear","oversize"],
+"playeras":["ropa","camisetas","streetwear","oversize"],
+"camiseta":["ropa","playeras","streetwear"],
+"camisetas":["ropa","playeras","streetwear"],
+"streetwear":["urbana","ropa","oversize","moda","estilo"],
+"urbana":["streetwear","ropa","rap","hip hop","oversize"],
+"oversize":["streetwear","ropa","urbana","playeras"],
+"cuadro":["cuadros","arte","decoracion","anime","comics","musica"],
+"cuadros":["cuadro","arte","decoracion","anime","comics","musica"],
+"arte":["cuadros","decoracion","diseño"],
+"decoracion":["cuadros","arte"],
+"reggae":["bob marley","musica"],
+"bob marley":["reggae","musica"],
+"ac dc":["hard rock","metal","rock","musica"],
+"pink floyd":["rock","musica"],
+"led zeppelin":["rock","musica"],
+"iron maiden":["heavy metal","metal","rock"],
+"metallica":["heavy metal","metal","rock"],
+"slipknot":["heavy metal","metal","rock"],
+"tupac":["rap","hip hop","musica","urbana"],
+"nwa":["rap","hip hop","musica","urbana"],
+"eazy e":["rap","hip hop","musica"],
+"cartel de santa":["rap","hip hop","musica","urbana"],
+"gorillaz":["musica","alternative","arte"],
+"one piece":["anime","manga","luffy","zoro"],
+"death note":["anime","manga"],
+"naruto":["anime","manga"],
+"batman":["comics","superheroes","dc","figuras"],
+"superman":["comics","superheroes","dc"],
+"deadpool":["comics","marvel","superheroes"]
 };
 
 /* PROTECCIÓN DEL TEXTO HTML */
-
 function escapeHTML(value){
 return String(value).replace(/[&<>"']/g,character=>({
 "&":"&amp;",
@@ -601,48 +558,180 @@ return String(value).replace(/[&<>"']/g,character=>({
 })[character]);
 }
 
-/* RUTAS DE IMÁGENES */
+/* NORMALIZAR TEXTO: ACENTOS, MAYÚSCULAS Y SIGNOS */
+function normalizeText(value){
+return String(value||"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]+/g," ")
+.trim()
+.replace(/\s+/g," ");
+}
 
+/* RUTAS DE IMÁGENES */
 function imageURL(filename){
 return "assets/"+encodeURIComponent(filename);
 }
 
+/* GENERAR TEXTO INDEXABLE DE CADA PRODUCTO */
+function productSearchText(product){
+return normalizeText([
+product.name,
+product.description,
+product.label,
+product.image,
+product.price,
+product.stock,
+...(product.category||[])
+].join(" "));
+}
+
+/* EXPANDIR LA CONSULTA CON SUS TÉRMINOS RELACIONADOS */
+function expandSearchTerms(query){
+const normalized=normalizeText(query);
+const terms=new Set(normalized.split(" ").filter(Boolean));
+
+Object.keys(searchSynonyms).forEach(key=>{
+const normalizedKey=normalizeText(key);
+if(normalized.includes(normalizedKey)){
+searchSynonyms[key].forEach(term=>terms.add(normalizeText(term)));
+}
+});
+
+return [...terms];
+}
+
+/* CALCULAR RELEVANCIA DE CADA PRODUCTO */
+function scoreProduct(product,query){
+const normalizedQuery=normalizeText(query);
+if(!normalizedQuery)return 0;
+
+const productName=normalizeText(product.name);
+const productLabel=normalizeText(product.label);
+const productDescription=normalizeText(product.description);
+const productCategories=normalizeText((product.category||[]).join(" "));
+const productFilename=normalizeText(product.image);
+const allText=productSearchText(product);
+const terms=expandSearchTerms(query);
+
+let score=0;
+
+if(productName===normalizedQuery)score+=120;
+if(productName.includes(normalizedQuery))score+=75;
+if(productLabel.includes(normalizedQuery))score+=35;
+if(productCategories.includes(normalizedQuery))score+=30;
+if(productDescription.includes(normalizedQuery))score+=18;
+if(productFilename.includes(normalizedQuery))score+=12;
+
+terms.forEach(term=>{
+if(!term)return;
+if(productName.includes(term))score+=18;
+if(productLabel.includes(term))score+=10;
+if(productCategories.includes(term))score+=9;
+if(productDescription.includes(term))score+=4;
+if(productFilename.includes(term))score+=3;
+});
+
+return score;
+}
+
+/* OBTENER RESULTADOS ORDENADOS */
+function getSearchMatches(query){
+return products
+.map((product,index)=>({
+product,
+index,
+score:scoreProduct(product,query)
+}))
+.filter(result=>result.score>0)
+.sort((a,b)=>b.score-a.score);
+}
+
+/* MOSTRAR RESULTADOS DEL DESPLEGABLE */
+function renderSearchSuggestions(query){
+if(!query.trim()){
+searchResults.classList.remove("visible");
+searchResults.innerHTML="";
+return;
+}
+
+const matches=getSearchMatches(query).slice(0,7);
+
+if(matches.length===0){
+searchResults.innerHTML=`
+<div class="search-no-results">
+<strong>No encontramos coincidencias.</strong>
+Prueba con otro nombre, personaje, banda o categoría.
+</div>`;
+searchResults.classList.add("visible");
+return;
+}
+
+searchResults.innerHTML=matches.map(({product,index})=>`
+<div class="search-result" role="option" tabindex="0" data-search-index="${index}">
+<img src="${imageURL(product.image)}" alt="" loading="lazy">
+<div class="search-result-info">
+<strong>${escapeHTML(product.name)}</strong>
+<small>${escapeHTML(product.label)}</small>
+</div>
+<span class="search-result-price">${escapeHTML(product.price)}</span>
+</div>
+`).join("");
+
+searchResults.classList.add("visible");
+}
+
 /* MOSTRAR PRODUCTOS */
+function renderProducts(category="todos",query=""){
+const normalizedQuery=query.trim();
 
-function renderProducts(category="todos"){
+let filteredProducts=products
+.map((product,index)=>({product,index}));
 
-const filteredProducts=products.filter(product=>
-category==="todos" || product.category.includes(category)
-);
+if(normalizedQuery){
+const matches=getSearchMatches(normalizedQuery);
+const matchedIndexes=new Set(matches.map(result=>result.index));
+filteredProducts=filteredProducts.filter(item=>matchedIndexes.has(item.index));
+}else if(category!=="todos"){
+filteredProducts=filteredProducts.filter(item=>item.product.category.includes(category));
+}
 
 const presentation=categoryPresentations[category];
+categoryIntro.classList.toggle("visible",Boolean(presentation)&&!normalizedQuery);
 
-categoryIntro.classList.toggle("visible",Boolean(presentation));
-
-if(presentation){
+if(presentation&&!normalizedQuery){
 categoryEyebrow.textContent=presentation.eyebrow;
 categoryTitle.textContent=presentation.title;
 categoryDescription.textContent=presentation.description;
 }
 
+if(normalizedQuery){
+searchCount.classList.add("visible");
+searchCount.innerHTML=`Se encontraron <strong>${filteredProducts.length}</strong> producto(s) relacionados con tu búsqueda.`;
+}else{
+searchCount.classList.remove("visible");
+searchCount.textContent="";
+}
+
 if(filteredProducts.length===0){
-productsContainer.innerHTML="<p>No hay productos disponibles en esta categoría.</p>";
+productsContainer.innerHTML=`
+<div class="empty-catalog">
+<h3>No encontramos ese producto</h3>
+<p>Intenta con otro término. Puedes buscar nombres, bandas, personajes o categorías.</p>
+<button type="button" id="showAllProducts">VER TODO EL CATÁLOGO</button>
+</div>`;
 return;
 }
 
-productsContainer.innerHTML=filteredProducts.map(product=>{
-
-const originalIndex=products.indexOf(product);
-const filename=product.image;
-
-return `
-<article class="product">
+productsContainer.innerHTML=filteredProducts.map(({product,index})=>`
+<article class="product" id="product-${index}" data-product-card="${index}">
 <div class="product-gallery">
 <img
-src="${imageURL(filename)}"
+src="${imageURL(product.image)}"
 alt="${escapeHTML(product.name)}"
 loading="lazy"
-onerror="this.classList.add('image-error');this.alt='Imagen no encontrada: ${escapeHTML(filename)}';"
+onerror="this.classList.add('image-error');this.alt='Imagen no encontrada';"
 >
 </div>
 <div class="product-info">
@@ -650,80 +739,170 @@ onerror="this.classList.add('image-error');this.alt='Imagen no encontrada: ${esc
 <h3>${escapeHTML(product.name)}</h3>
 <p>${escapeHTML(product.description)}</p>
 <div class="price">${escapeHTML(product.price)}</div>
-<div class="stock">● ${escapeHTML(product.stock || "Disponibilidad: consultar")}</div>
-<button class="order-button" data-product-index="${originalIndex}">CONSULTAR / PEDIR</button>
+<div class="stock">● ${escapeHTML(product.stock||"Disponibilidad: consultar")}</div>
+<button class="order-button" data-product-index="${index}">CONSULTAR / PEDIR</button>
 </div>
 </article>
-`;
-
-}).join("");
-
+`).join("");
 }
 
-/* FILTROS */
-
-function filterProducts(category){
-
+/* ACTUALIZAR FILTROS VISUALES */
+function updateActiveFilter(category){
 document.querySelectorAll(".filter").forEach(button=>{
 button.classList.toggle("active",button.dataset.filter===category);
 });
+}
 
-renderProducts(category);
+/* FILTROS */
+function filterProducts(category){
+activeCategory=category;
+activeSearch="";
+searchInput.value="";
+clearSearchButton.classList.remove("visible");
+searchResults.classList.remove("visible");
+searchResults.innerHTML="";
+updateActiveFilter(category);
+renderProducts(category,"");
+}
 
+/* EJECUTAR BÚSQUEDA */
+function performSearch(query){
+activeSearch=query;
+activeCategory="todos";
+updateActiveFilter("todos");
+renderProducts("todos",query);
+renderSearchSuggestions(query);
+}
+
+/* LIMPIAR BÚSQUEDA */
+function clearSearch(){
+searchInput.value="";
+activeSearch="";
+clearSearchButton.classList.remove("visible");
+searchResults.classList.remove("visible");
+searchResults.innerHTML="";
+activeCategory="todos";
+updateActiveFilter("todos");
+renderProducts("todos","");
+searchInput.focus();
+}
+
+/* SELECCIONAR UN PRODUCTO DESDE LOS RESULTADOS */
+function selectSearchResult(index){
+const product=products[index];
+if(!product)return;
+
+searchInput.value=product.name;
+activeSearch=product.name;
+activeCategory="todos";
+updateActiveFilter("todos");
+clearSearchButton.classList.add("visible");
+searchResults.classList.remove("visible");
+searchResults.innerHTML="";
+renderProducts("todos",product.name);
+
+setTimeout(()=>{
+const card=document.getElementById(`product-${index}`);
+if(card){
+card.scrollIntoView({behavior:"smooth",block:"center"});
+card.classList.add("highlight-product");
+setTimeout(()=>card.classList.remove("highlight-product"),1800);
+}
+},80);
 }
 
 /* PEDIDOS POR WHATSAPP */
-
 function order(product){
-
 const message=`Hola YOUR STYLE, quiero consultar disponibilidad y realizar un pedido de: ${product.name}. Precio publicado: ${product.price}. ¿Me pueden confirmar existencia y opciones?`;
-
 const url=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
 window.open(url,"_blank","noopener");
-
 }
 
-/* EVENTOS DE FILTROS */
+/* EVENTO: ESCRIBIR EN EL BUSCADOR */
+searchInput.addEventListener("input",()=>{
+const query=searchInput.value;
+clearSearchButton.classList.toggle("visible",Boolean(query.trim()));
+performSearch(query);
+});
 
-document.querySelector(".filters").addEventListener("click",event=>{
+/* EVENTO: LIMPIAR */
+clearSearchButton.addEventListener("click",clearSearch);
 
-const button=event.target.closest("[data-filter]");
+/* EVENTO: SELECCIONAR SUGERENCIA */
+searchResults.addEventListener("click",event=>{
+const result=event.target.closest("[data-search-index]");
+if(!result)return;
+selectSearchResult(Number(result.dataset.searchIndex));
+});
 
+/* SOPORTE DE TECLADO EN SUGERENCIAS */
+searchResults.addEventListener("keydown",event=>{
+if(event.key!=="Enter"&&event.key!==" ")return;
+const result=event.target.closest("[data-search-index]");
+if(!result)return;
+event.preventDefault();
+selectSearchResult(Number(result.dataset.searchIndex));
+});
+
+/* EVENTO: ENTER PARA MOSTRAR RESULTADOS */
+searchInput.addEventListener("keydown",event=>{
+if(event.key==="Enter"){
+event.preventDefault();
+searchResults.classList.remove("visible");
+renderProducts("todos",searchInput.value);
+}
+if(event.key==="Escape"){
+searchResults.classList.remove("visible");
+}
+});
+
+/* CERRAR SUGERENCIAS AL HACER CLIC FUERA */
+document.addEventListener("click",event=>{
+if(!event.target.closest(".smart-search")){
+searchResults.classList.remove("visible");
+}
+});
+
+/* BOTONES DE BÚSQUEDA RÁPIDA */
+document.querySelector(".search-shortcuts").addEventListener("click",event=>{
+const button=event.target.closest("[data-search-term]");
 if(!button)return;
+const term=button.dataset.searchTerm;
+searchInput.value=term;
+clearSearchButton.classList.add("visible");
+performSearch(term);
+});
 
+/* BOTÓN PARA REGRESAR A TODO EL CATÁLOGO */
+productsContainer.addEventListener("click",event=>{
+if(event.target.id==="showAllProducts"){
+clearSearch();
+}
+});
+
+/* EVENTOS DE FILTROS */
+document.querySelector(".filters").addEventListener("click",event=>{
+const button=event.target.closest("[data-filter]");
+if(!button)return;
 filterProducts(button.dataset.filter);
-
 });
 
 /* EVENTOS DE CATEGORÍAS */
-
 document.querySelector(".categories").addEventListener("click",event=>{
-
 const link=event.target.closest("[data-category-link]");
-
 if(!link)return;
-
 filterProducts(link.dataset.categoryLink);
-
 });
 
 /* EVENTOS DE PEDIDOS */
-
 productsContainer.addEventListener("click",event=>{
-
 const button=event.target.closest("[data-product-index]");
-
 if(!button)return;
-
 const product=products[Number(button.dataset.productIndex)];
-
 if(product)order(product);
-
 });
 
 /* CARGAR CATÁLOGO */
-
 renderProducts();
 
 </script>
